@@ -1,21 +1,25 @@
-# Skattebox – live demo (all free tier)
-Stack: Next.js (Vercel) · Neon Postgres · Groq (Llama, text only) + built-in OCR (Tesseract, Swedish/English) · Mailfence inbox via IMAP
+# Skattebox – bookkeeping inbox for accountants (Sweden)
+Stack: Next.js (Vercel) · Neon Postgres · Groq (text AI) · built-in OCR (Tesseract, Swedish + English) · any IMAP mailbox
 
 ## Setup (about 20 minutes)
-1. **Neon** – neon.tech → new project → copy the connection string → `DATABASE_URL`. (Table is created automatically.)
-2. **Groq** – console.groq.com → API Keys → create → `GROQ_API_KEY`.
-3. **Demo inbox (Mailfence)** – use your Mailfence account. IMAP access works only on a paid plan or during the free trial; a plain free account is webmail only. In Mailfence open Settings → Account → Security → Services access and make sure IMAP is enabled. Put your address in `IMAP_USER` (if the login fails, try just the part before the @) and your password in `IMAP_PASS`. Keep `IMAP_HOST=imap.mailfence.com`.
-4. **Run locally**: copy `.env.example` to `.env.local`, fill it in, then `npm install` and `npm run dev` → http://localhost:3000
-5. **Go live**: push to GitHub → vercel.com (free, sign in with GitHub) → Import → add the same 5 variables (DATABASE_URL, GROQ_API_KEY, IMAP_HOST, IMAP_USER, IMAP_PASS) in Settings → Environment Variables → Deploy.
+1. **Neon** – neon.tech → new project (choose an EU region) → copy the connection string → `DATABASE_URL`.
+2. **Groq** – console.groq.com → API Keys → `GROQ_API_KEY`.
+3. **Security** – choose `APP_PASSWORD` (login for the whole app) and `APP_SECRET` (long random text; encrypts mailbox passwords).
+4. **Mailboxes** – add them inside the app (Mailboxes tab) with an app password. Optional: default mailbox via `IMAP_HOST`, `IMAP_USER`, `IMAP_PASS`.
+5. `cp .env.example .env.local`, fill it in, `npm install`, `npm run dev` → http://localhost:3000
+6. **Live**: push to GitHub → vercel.com → Import → add the same variables → Deploy. Keep the `tessdata/` folder (OCR language files).
 
-## Demo flow
-Send an email from any address to the demo inbox with the Uber income statement and the expense invoice attached (PDF, image, xlsx or csv) → open the app → "Fetch & extract new emails" → check the table → download the Excel files.
+## Tabs
+- **Process** – fetch emails, upload files, manual entry, filters (client / status / direction / search), approve documents, exports.
+- **Inbox log** – every email seen: sender, client, status (processed / skipped / error / partial), reason, documents created. Unknown senders can be added as clients in one click.
+- **Clients** – client register with sender email addresses (auto-matching).
+- **Coverage** – month calendar per client: days with and without income documents (weekly invoices cover their whole period), reminder text (SV + EN).
+- **Agent** – ask questions in Swedish or English about clients, VAT, missing days, emails and document text.
+- **Mailboxes** – add, test and switch the mailbox the app reads.
 
 ## Notes
-- Only unread emails are processed (max 5 per click); they are marked read afterwards.
-- Scanned PDFs have no text; send them as images (Groq vision reads them).
-- Always review numbers before filing. Add login before real client data (Neon Auth / Auth.js) and GDPR terms.
-
+- Only unread emails are read (max 4 per click). Mark an email unread to retry it.
+- Exports: Documents, Line items (with suggested BAS accounts), Summary per client, Momsdeklaration draft (boxes 05, 10, 11, 12, 48, 49).
 ## What it reads
 - **PDF** – text layer plus pictures inside the PDF (Uber puts the invoice table in a picture) via OCR.
 - **Photos of receipts** – OCR (the `tessdata/` folder holds the Swedish and English language files, about 8 MB, keep it in the repo).
