@@ -9,7 +9,12 @@ Stack: Next.js (Vercel) · Neon Postgres · Groq (text AI) · built-in OCR (Tess
 5. `cp .env.example .env.local`, fill it in, `npm install`, `npm run dev` → http://localhost:3000
 6. **Live**: push to GitHub → vercel.com → Import → add the same variables → Deploy. Keep the `tessdata/` folder (OCR language files).
 
-## Tabs
+## Pages
+- **/** Inbox & documents (tabs below)
+- **/dashboard** – BI-style dashboard: KPIs, income vs expenses per month, VAT per month, income and tax burden per client (click to filter), document and client status, pending tasks, upcoming deadlines, client table with status (ready / needs review / missing documents / no data).
+- **/tax** – per client and year: tax estimate (enskild firma: egenavgifter, kommunal + statlig skatt, jobbskatteavdrag; AB: bolagsskatt), VAT per period with due dates, NE-bilaga pre-fill (R1, R2, R5, R6, R11, R13, R47), deadlines, AI helper, and a step-by-step self-filing guide.
+
+## Tabs (page /)
 - **Process** – fetch emails, upload files, manual entry, filters (client / status / direction / search), approve documents, exports.
 - **Inbox log** – every email seen: sender, client, status (processed / skipped / error / partial), reason, documents created. Unknown senders can be added as clients in one click.
 - **Clients** – client register with sender email addresses (auto-matching).
@@ -35,3 +40,6 @@ Email data, Uploads & manual, Tax report per client (Documents + Line items + Su
 ## Troubleshooting
 - Table `bk_documents` is created automatically (the old `records` table is no longer used).
 - Rows with no client show "(unassigned)": type the client in the table.
+
+## Tax estimate: assumptions (income year 2026)
+Egenavgifter 28.97 %, 25 % schablonavdrag, skiktgräns 643,000, average kommunalskatt 32.38 % (editable per client), bolagsskatt 20.6 %, arbetsgivaravgift 31.42 %. Grundavdrag and jobbskatteavdrag are approximations; skattereduktioner, periodiseringsfond, expansionsfond and age rules are not included. Constants live in `lib/tax.js` - update them each year from Skatteverket's "Belopp och procent".
