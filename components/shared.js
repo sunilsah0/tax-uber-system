@@ -26,7 +26,7 @@ export function useData() {
 export function Nav() {
   const p = usePathname();
   if (p === "/login") return null;
-  const L = [["/", "📥 Inbox & documents"], ["/dashboard", "📊 Dashboard"], ["/tax", "🧾 Tax & filing"]];
+  const L = [["/", "📥 Inbox & documents"], ["/convert", "🔁 Convert to Excel"], ["/dashboard", "📊 Dashboard"], ["/tax", "🧾 Tax & filing"]];
   return <div style={{ background: "#0b6e4f", padding: "0 16px", display: "flex", gap: 4, flexWrap: "wrap", alignItems: "center" }}><b style={{ color: "#fff", marginRight: 12 }}>Skattebox</b>{L.map(([h, l]) => <a key={h} href={h} style={{ color: "#fff", textDecoration: "none", padding: "11px 12px", fontWeight: 600, borderBottom: p === h ? "3px solid #fff" : "3px solid transparent", opacity: p === h ? 1 : 0.8 }}>{l}</a>)}</div>;
 }
 export const Pill = ({ t, c }) => <span style={{ border: `1px solid ${c}`, color: c, borderRadius: 99, padding: "1px 9px", fontSize: 12, whiteSpace: "nowrap" }}>{t}</span>;

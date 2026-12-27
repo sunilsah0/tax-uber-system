@@ -1,10 +1,9 @@
-import { extractFile } from "@/lib/extract";
-import { saveRecords } from "@/lib/save";
+import { ingest } from "@/lib/ingest";
 export const maxDuration = 60;
 export async function POST(req) {
-  const fd = await req.formData(), client = (fd.get("client") || "").toString().trim() || null, log = [];
+  const fd = await req.formData(), client = (fd.get("client") || "").toString().trim() || null, log = [], convertOnly = fd.get("mode") === "convert";
   for (const f of fd.getAll("files")) {
-    try { const rows = await extractFile(f.name, f.type, Buffer.from(await f.arrayBuffer())); rows.forEach((r) => (r.client ||= client)); log.push(`✓ ${f.name}: ${(await saveRecords(rows, "Upload: " + f.name, "manual")).text}`); }
+    try { const r = await ingest({ name: f.name, type: f.type, buf: Buffer.from(await f.arrayBuffer()), client, source: "Upload: " + f.name, kind: "manual", convertOnly }); log.push(`✓ ${f.name}: ${r.text}`); }
     catch (e) { log.push(`✗ ${f.name}: ${e.message}`); }
   }
   return Response.json({ log });

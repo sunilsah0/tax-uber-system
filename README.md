@@ -9,6 +9,16 @@ Stack: Next.js (Vercel) · Neon Postgres · Groq (text AI) · built-in OCR (Tess
 5. `cp .env.example .env.local`, fill it in, `npm install`, `npm run dev` → http://localhost:3000
 6. **Live**: push to GitHub → vercel.com → Import → add the same variables → Deploy. Keep the `tessdata/` folder (OCR language files).
 
+## Convert to Excel (page /convert)
+For accountants who only need the data in Excel: upload files, or fetch the mailbox, and every file (every email attachment separately) becomes its own .xlsx that looks like the document: one sheet per page with all text and tables in real columns exactly as printed, then a "Numbers (all pages)" sheet with clean numeric amounts and an "English (auto)" sheet. Nothing is calculated and no income/expense logic runs. Download one file, or all files of an email (or all uploads) as a ZIP.
+
+Supported files: PDF (text and scanned/picture pages), photos and scans (JPG, PNG, TIFF, GIF, WEBP, BMP), Word .docx, Excel (xlsx, xls, ods), CSV, HTML and text. Not supported: old .doc/.ppt (save as .docx/.pdf) and iPhone HEIC photos (export as JPG).
+
+## Full data capture
+Every file is read completely: all pages, tables, text and images inside PDFs (OCR, Swedish + English), all sheets of xlsx/csv, and the email text. Rows keep their cells (columns), so tables such as the Foodora order list or the Cabonline trips come out as real columns. Per file you get an Excel with Summary, Line items, Key-values (label + English label + value) and Full data; "Full extracted data" in Export gives all files in one workbook. Column headers are bilingual (English / Svenska) and an automatic English column translates Swedish terms.
+Known formats are read by exact rules (Food Today, Bolt, Uber summary and self-billed invoices, Foodora, Cabonline); other formats use Groq. If structuring fails, the full data is still saved.
+Large emails: the app works for about 45 seconds per click and resumes where it stopped (click Fetch again). Already-read files are skipped (same content = same file).
+
 ## Pages
 - **/** Inbox & documents (tabs below)
 - **/dashboard** – BI-style dashboard: KPIs, income vs expenses per month, VAT per month, income and tax burden per client (click to filter), document and client status, pending tasks, upcoming deadlines, client table with status (ready / needs review / missing documents / no data).
